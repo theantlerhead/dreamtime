@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/dream-ticket_luminance.png",
+  "metadata": null,
+  "name": "dream-ticket",
+  "type": "PLANAR",
+  "properties": {
+    "top": 1024,
+    "left": 1,
+    "width": 1653,
+    "height": 2204,
+    "isRotated": true,
+    "originalWidth": 1654,
+    "originalHeight": 4252
+  },
+  "resources": {
+    "originalImage": "dream-ticket_original.png",
+    "croppedImage": "dream-ticket_cropped.png",
+    "thumbnailImage": "dream-ticket_thumbnail.png",
+    "luminanceImage": "dream-ticket_luminance.png"
+  },
+  "created": 1796674406411,
+  "updated": 1796674406411
+}

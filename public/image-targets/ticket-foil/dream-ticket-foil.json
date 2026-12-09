@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/dream-ticket-foil_luminance.png",
+  "metadata": null,
+  "name": "dream-ticket-foil",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 512,
+    "width": 827,
+    "height": 1103,
+    "isRotated": true,
+    "originalWidth": 827,
+    "originalHeight": 2126
+  },
+  "resources": {
+    "originalImage": "dream-ticket-foil_original.png",
+    "croppedImage": "dream-ticket-foil_cropped.png",
+    "thumbnailImage": "dream-ticket-foil_thumbnail.png",
+    "luminanceImage": "dream-ticket-foil_luminance.png"
+  },
+  "created": 1796676853876,
+  "updated": 1796676853876
+}

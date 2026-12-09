@@ -1,0 +1,19 @@
+{
+  "name": "dreamtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "vite-plugin-static-copy": "^4.1.1"
+  },
+  "dependencies": {
+    "@8thwall/engine": "^0.1.0",
+    "three": "^0.187.0"
+  }
+}

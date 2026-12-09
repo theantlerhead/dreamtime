@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/cat-plate-011_luminance.png",
+  "metadata": null,
+  "name": "cat-plate-011",
+  "type": "PLANAR",
+  "properties": {
+    "left": 45,
+    "top": 0,
+    "width": 504,
+    "height": 672,
+    "isRotated": false,
+    "originalWidth": 594,
+    "originalHeight": 672
+  },
+  "resources": {
+    "originalImage": "cat-plate-011_original.png",
+    "croppedImage": "cat-plate-011_cropped.png",
+    "thumbnailImage": "cat-plate-011_thumbnail.png",
+    "luminanceImage": "cat-plate-011_luminance.png"
+  },
+  "created": 1796819685385,
+  "updated": 1796819685385
+}

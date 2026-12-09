@@ -4,20 +4,21 @@ import { createOcean } from './ocean.js';
 export function createTicketDream() {
     const ocean = createOcean();
 
-    const geometry = new THREE.PlaneGeometry(1, 1);
+    const geometry = new THREE.CircleGeometry(0.5, 128);
 
     const material = new THREE.MeshBasicMaterial({
         map: ocean.texture,
-        side: THREE.DoubleSide
+        side: THREE.DoubleSide,
+        toneMapped: true
     });
 
-    const plane = new THREE.Mesh(geometry, material);
+    const plate = new THREE.Mesh(geometry, material);
 
-    plane.visible = false;
+    plate.visible = false;
 
-    plane.userData.update = (renderer, deltaTime) => {
+    plate.userData.update = (renderer, deltaTime) => {
         ocean.update(renderer, deltaTime);
     };
 
-    return plane;
+    return plate;
 }

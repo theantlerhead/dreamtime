@@ -30,29 +30,27 @@ export function startTracking(XR8) {
 
     document.body.appendChild(status);
 
-    function updateTicket(detail) {
-        if (detail.name !== 'dream-ticket-foil') {
-            return;
-        }
-
-        const targetHeight = Math.min(
-            detail.scaledWidth,
-            detail.scaledHeight
-        ) * detail.scale;
-
-        const ticketWidth = targetHeight * (18 / 7);
-
-        ticketDream.position.copy(detail.position);
-        ticketDream.quaternion.copy(detail.rotation);
-
-        ticketDream.scale.set(
-            ticketWidth,
-            targetHeight,
-            1
-        );
-
-        ticketDream.visible = true;
+function updateTicket(detail) {
+    if (detail.name !== 'cat-plate-011') {
+        return;
     }
+
+    const targetHeight =
+        detail.scaledHeight * detail.scale;
+
+    const plateDiameter = targetHeight * 1.5;
+
+    ticketDream.position.copy(detail.position);
+    ticketDream.quaternion.copy(detail.rotation);
+
+    ticketDream.scale.set(
+        plateDiameter,
+        plateDiameter,
+        1
+    );
+
+    ticketDream.visible = true;
+}
 
     XR8.addCameraPipelineModules([
         XR8.GlTextureRenderer.pipelineModule(),
@@ -115,7 +113,7 @@ export function startTracking(XR8) {
                 {
                     event: 'reality.imagelost',
                     process: ({ detail }) => {
-                        if (detail.name !== 'dream-ticket-foil') {
+                        if (detail.name !== 'cat-plate-011') {
                             return;
                         }
 

@@ -3,25 +3,26 @@ import { Water } from 'three/addons/objects/Water.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 
 export function createOcean() {
+
     const scene = new THREE.Scene();
 
     const renderTarget = new THREE.WebGLRenderTarget(
         1024,
-        400
+        1024
     );
 
-    // Camera
     const camera = new THREE.PerspectiveCamera(
         15,
-        1024 / 400,
+        1,
         1,
         20000
     );
 
     camera.position.set(30, 30, 100);
-    camera.lookAt(0, 30, 0);
+    camera.lookAt(0, 10, 0);
 
     // Water
+
     const waterGeometry = new THREE.PlaneGeometry(
         10000,
         10000
@@ -29,7 +30,7 @@ export function createOcean() {
 
     const waterNormals = new THREE.TextureLoader().load(
         `${import.meta.env.BASE_URL}assets/textures/waternormals.jpeg`,
-        (texture) => {
+        texture => {
             texture.wrapS = THREE.RepeatWrapping;
             texture.wrapT = THREE.RepeatWrapping;
         }
@@ -51,6 +52,7 @@ export function createOcean() {
     scene.add(water);
 
     // Sky
+
     const sky = new Sky();
 
     sky.scale.setScalar(10000);
@@ -58,6 +60,7 @@ export function createOcean() {
     scene.add(sky);
 
     // Stars
+
     const starGeometry = new THREE.BufferGeometry();
 
     const starMaterial = new THREE.PointsMaterial({
@@ -67,6 +70,7 @@ export function createOcean() {
     const starVertices = [];
 
     for (let i = 0; i < 10000; i++) {
+
         const x = (Math.random() - 0.5) * 2000;
         const y = (Math.random() - 0.5) * 2000;
         const z = -Math.random() * 2000;
@@ -84,9 +88,11 @@ export function createOcean() {
         starMaterial
     );
 
+    stars.position.set(0, 0, 200);
+
     scene.add(stars);
 
-    stars.position.set(0, 0, 200);
+    // Sky settings
 
     const skyUniforms = sky.material.uniforms;
 
@@ -96,6 +102,7 @@ export function createOcean() {
     skyUniforms.mieDirectionalG.value = 0.8;
 
     // Sun
+
     const sun = new THREE.Vector3();
 
     const elevation = 2;
@@ -118,16 +125,21 @@ export function createOcean() {
         .normalize();
 
     // Animation
+
     function update(renderer, deltaTime) {
+
         water.material.uniforms.time.value += deltaTime;
 
         const previousTarget = renderer.getRenderTarget();
 
         try {
+
             renderer.setRenderTarget(renderTarget);
             renderer.clear();
             renderer.render(scene, camera);
+
         } finally {
+
             renderer.setRenderTarget(previousTarget);
         }
     }

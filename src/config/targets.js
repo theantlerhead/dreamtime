@@ -1,20 +1,19 @@
 const baseUrl = import.meta.env.BASE_URL;
 
 export async function loadImageTargets() {
-    const targetPath = `${baseUrl}image-targets/ticket-foil/`;
+    const targetPath = `${baseUrl}image-targets/cat-plate-011/`;
 
     const response = await fetch(
-        `${targetPath}dream-ticket-foil.json`
+        `${targetPath}cat-plate-011.json`
     );
 
     if (!response.ok) {
-        throw new Error('Failed to load Dream ticket target');
+        throw new Error('Failed to load cat plate target');
     }
 
-    const ticket = await response.json();
+    const plate = await response.json();
 
-    ticket.imagePath =
-        `${targetPath}${ticket.resources.luminanceImage}`;
+    plate.imagePath = `${targetPath}${plate.resources.luminanceImage}`;
 
-    return [ticket];
+    return [plate];
 }

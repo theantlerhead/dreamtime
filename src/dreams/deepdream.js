@@ -5,8 +5,7 @@ export function createDeepDream() {
 
     const video = document.createElement('video');
 
-    video.src = `${import.meta.env.BASE_URL}assets/videos/whitgift_recursive.mp4`;
-
+video.src = `${import.meta.env.BASE_URL}assets/videos/whitgift_dream.mp4`;
     video.loop = true;
     video.muted = true;
     video.defaultMuted = true;
